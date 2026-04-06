@@ -1,0 +1,179 @@
+{
+  "name": "smart-ai-model-scheduler",
+  "displayName": "Smart AI Model Scheduler",
+  "description": "自动分析问题复杂度并智能选择最优AI模型，降低成本提高效率",
+  "version": "1.0.0",
+  "author": "AI Development Team",
+  "license": "MIT",
+  "publisher": "aidev",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/smart-ai-model-scheduler"
+  },
+  "keywords": [
+    "ai",
+    "claude",
+    "openai",
+    "gemini",
+    "llm",
+    "cost-optimization",
+    "model-selection",
+    "debugger",
+    "code-analysis"
+  ],
+  "engines": {
+    "vscode": "^1.85.0",
+    "node": ">=18.0.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Debuggers",
+    "Machine Learning",
+    "AI"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/vscode_extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "smartai.init",
+        "title": "初始化 Smart AI Debugger",
+        "category": "Smart AI"
+      },
+      {
+        "command": "smartai.analyzeError",
+        "title": "分析错误/代码",
+        "category": "Smart AI",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "smartai.analyzeFile",
+        "title": "分析整个文件",
+        "category": "Smart AI",
+        "when": "resourceLangId != plaintext"
+      },
+      {
+        "command": "smartai.askAI",
+        "title": "向 AI 提问",
+        "category": "Smart AI"
+      },
+      {
+        "command": "smartai.showStats",
+        "title": "查看使用统计",
+        "category": "Smart AI"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "smartai.analyzeError",
+          "group": "1_modification",
+          "when": "editorTextFocus"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "smartai.analyzeError",
+          "when": "editorTextFocus"
+        },
+        {
+          "command": "smartai.analyzeFile",
+          "when": "resourceLangId != plaintext"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "smartai.analyzeError",
+        "key": "ctrl+shift+a",
+        "mac": "cmd+shift+a",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "smartai.askAI",
+        "key": "ctrl+shift+q",
+        "mac": "cmd+shift+q"
+      }
+    ],
+    "configuration": {
+      "title": "Smart AI Debugger",
+      "properties": {
+        "smartai.anthropicKey": {
+          "type": "string",
+          "description": "Anthropic API Key",
+          "scope": "machine-overridable"
+        },
+        "smartai.openaiKey": {
+          "type": "string",
+          "description": "OpenAI API Key",
+          "scope": "machine-overridable"
+        },
+        "smartai.googleKey": {
+          "type": "string",
+          "description": "Google Gemini API Key",
+          "scope": "machine-overridable"
+        },
+        "smartai.maxCostPerRequest": {
+          "type": "number",
+          "default": 0.5,
+          "description": "单次请求最大成本（美元）",
+          "scope": "resource"
+        },
+        "smartai.preferFast": {
+          "type": "boolean",
+          "default": false,
+          "description": "是否优先选择速度快的模型",
+          "scope": "resource"
+        },
+        "smartai.excludeProviders": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["anthropic", "openai", "google"]
+          },
+          "default": [],
+          "description": "排除的模型供应商",
+          "scope": "resource"
+        },
+        "smartai.debug": {
+          "type": "boolean",
+          "default": false,
+          "description": "启用调试日志",
+          "scope": "resource"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run esbuild-base -- --minify",
+    "esbuild-base": "esbuild ./src/vscode_extension.ts --bundle --outfile=dist/vscode_extension.js --external:vscode --platform=node --target=node18",
+    "esbuild": "npm run esbuild-base -- --sourcemap",
+    "esbuild-watch": "npm run esbuild-base -- --sourcemap --watch",
+    "build": "tsc",
+    "dev": "ts-node src/smart_router_example.ts",
+    "test": "jest",
+    "lint": "eslint src --ext ts",
+    "format": "prettier --write src/**/*.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.27.0",
+    "openai": "^4.24.0",
+    "@google/generative-ai": "^0.3.0",
+    "dotenv": "^16.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "esbuild": "^0.19.0",
+    "eslint": "^8.50.0",
+    "jest": "^29.0.0",
+    "prettier": "^3.0.0",
+    "ts-jest": "^29.0.0",
+    "ts-node": "^10.9.0",
+    "typescript": "^5.2.0"
+  }
+}
